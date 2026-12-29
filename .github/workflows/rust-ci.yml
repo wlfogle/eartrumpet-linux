@@ -16,6 +16,12 @@ jobs:
       - name: Format check
         run: cargo fmt --all -- --check
       - name: Clippy
-        run: cargo clippy --all-targets -- -D warnings
+        run: cargo clippy --offline --all-targets -- -D warnings
+      - name: DSP tests
+        run: cargo test --offline
+      - name: Controller tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Controller syntax
+        run: python3 -m py_compile app/eartrumpet.py
       - name: Build
-        run: cargo build --release
+        run: cargo build --release --offline
