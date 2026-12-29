@@ -1,18 +1,15 @@
 # Contributing
 
-## Prereqs
-- Rust stable toolchain
-- GTK4 dev packages on your distro
+Use stable Rust and Python 3.10+. The native DSP has no third-party dependencies.
+The controller uses the installed GTK3 Python runtime; audio tools are external
+processes using the PulseAudio-compatible server.
 
-## Checks
-- cargo fmt --all -- --check
-- cargo clippy --all-targets -- -D warnings
+Run the offline verification commands in README before proposing changes.
+All audio routing changes must preserve private recovery receipts before mutation.
+Never route the processed playback stream back into its own capture sink.
+Keep stereo limiter gains linked, silence-gated auto gain bounded, and offline
+tests independent of a desktop session. Do not claim equal perceptual loudness or
+true-peak compliance from RMS/sample-peak tests.
 
-## Run
-```
-cargo run
-```
-
-## Notes
-- Pactl is used for PipeWire compatibility via pipewire-pulse.
-- Avoid blocking the main thread; UI updates through glib timers and callbacks.
+The GUI uses a worker executor for audio commands and GLib callbacks for rendering,
+so device discovery and service operations do not block the GTK main loop.
